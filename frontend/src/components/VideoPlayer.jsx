@@ -56,11 +56,11 @@ export default function VideoPlayer({ src, downloadUrl }) {
   };
 
   return (
-    <div ref={wrapperRef} className="glass overflow-hidden rounded-2xl">
+    <div ref={wrapperRef} className="glass-solid overflow-hidden rounded-2xl shadow-card">
       <video
         ref={videoRef}
         src={src}
-        className="w-full bg-black"
+        className="w-full bg-ink"
         onTimeUpdate={onTimeUpdate}
         onLoadedMetadata={onTimeUpdate}
         onClick={togglePlay}
@@ -73,13 +73,13 @@ export default function VideoPlayer({ src, downloadUrl }) {
           step={0.01}
           value={progress}
           onChange={seek}
-          className="h-1 w-full cursor-pointer appearance-none rounded-full bg-white/10 accent-cyan-glow"
+          className="h-1 w-full cursor-pointer appearance-none rounded-full bg-fog accent-signal"
         />
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               onClick={togglePlay}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-cyan-glow text-base-950 transition-transform hover:scale-105"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-signal text-white transition-transform hover:scale-105"
               aria-label={playing ? "Pause" : "Play"}
             >
               {playing ? "❚❚" : "▶"}
@@ -91,21 +91,21 @@ export default function VideoPlayer({ src, downloadUrl }) {
           <div className="flex items-center gap-2">
             <button
               onClick={cyclePlaybackRate}
-              className="rounded-lg border border-white/10 px-2.5 py-1 font-mono text-xs text-ink-100 hover:border-cyan-glow"
+              className="rounded-lg border border-black/10 px-2.5 py-1 font-mono text-xs text-ink hover:border-signal"
             >
               {rate}x
             </button>
             {downloadUrl && (
               <a
                 href={downloadUrl}
-                className="rounded-lg border border-white/10 px-2.5 py-1 font-body text-xs text-ink-100 hover:border-cyan-glow"
+                className="rounded-lg border border-black/10 px-2.5 py-1 font-body text-xs text-ink hover:border-signal"
               >
                 Download
               </a>
             )}
             <button
               onClick={toggleFullscreen}
-              className="rounded-lg border border-white/10 px-2.5 py-1 font-body text-xs text-ink-100 hover:border-cyan-glow"
+              className="rounded-lg border border-black/10 px-2.5 py-1 font-body text-xs text-ink hover:border-signal"
             >
               Fullscreen
             </button>

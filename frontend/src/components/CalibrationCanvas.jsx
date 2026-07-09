@@ -46,8 +46,8 @@ export default function CalibrationCanvas({ file, onCalibrationChange }) {
   }
 
   function drawOverlay(ctx, pts) {
-    ctx.strokeStyle = "#00D9FF";
-    ctx.fillStyle = "#00D9FF";
+    ctx.strokeStyle = "#0066FF";
+    ctx.fillStyle = "#0066FF";
     ctx.lineWidth = 3;
     pts.forEach(([x, y], i) => {
       ctx.beginPath();
@@ -93,9 +93,9 @@ export default function CalibrationCanvas({ file, onCalibrationChange }) {
   }
 
   return (
-    <div className="glass rounded-2xl p-5">
+    <div className="glass-solid rounded-2xl p-5 shadow-card">
       <div className="mb-3 flex items-center justify-between">
-        <h3 className="font-display text-base text-ink-100">Calibrate real-world scale</h3>
+        <h3 className="font-display text-base text-ink">Calibrate real-world scale</h3>
         <span className="font-body text-xs text-ink-400">
           {points.length}/2 points placed
         </span>
@@ -105,7 +105,7 @@ export default function CalibrationCanvas({ file, onCalibrationChange }) {
         marking, a measured span of curb, or a road sign spacing. Then enter that distance below.
       </p>
 
-      <div className="relative overflow-hidden rounded-xl border border-white/10 bg-black">
+      <div className="relative overflow-hidden rounded-xl border border-black/10 bg-ink">
         <video ref={videoRef} className="hidden" muted playsInline />
         <canvas
           ref={canvasRef}
@@ -134,7 +134,7 @@ export default function CalibrationCanvas({ file, onCalibrationChange }) {
             setDistance(e.target.value);
             emitIfComplete(points, e.target.value);
           }}
-          className="w-24 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-sm text-ink-100 focus:border-cyan-glow focus:outline-none"
+          className="w-24 rounded-lg border border-black/10 bg-mist px-3 py-1.5 font-mono text-sm text-ink focus:border-signal focus:outline-none"
         />
         <span className="font-body text-sm text-ink-400">meters</span>
         {points.length === 2 && (
@@ -145,7 +145,7 @@ export default function CalibrationCanvas({ file, onCalibrationChange }) {
               onCalibrationChange(null);
               drawFrame();
             }}
-            className="ml-auto font-body text-sm text-ink-400 underline hover:text-cyan-glow"
+            className="ml-auto font-body text-sm text-ink-400 underline hover:text-signal"
           >
             Reset points
           </button>

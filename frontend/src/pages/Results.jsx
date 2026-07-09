@@ -58,7 +58,7 @@ export default function Results() {
       <motion.h1
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="font-display text-3xl font-semibold text-ink-100"
+        className="font-display text-3xl font-semibold text-ink"
       >
         Results &mdash; <span className="text-gradient">{job.original_filename}</span>
       </motion.h1>
@@ -75,14 +75,14 @@ export default function Results() {
           src={processedVideoUrl(job.processed_filename)}
           downloadUrl={processedVideoUrl(job.processed_filename)}
         />
-        <div className="glass flex flex-col rounded-2xl p-5">
-          <h3 className="font-display text-base text-ink-100">Export report</h3>
+        <div className="glass-solid flex flex-col rounded-2xl p-5 shadow-card">
+          <h3 className="font-display text-base text-ink">Export report</h3>
           <p className="mt-1 font-body text-sm text-ink-400">Per-object speed samples, tracking IDs, timestamps.</p>
           <div className="mt-4 flex gap-3">
-            <a href={exportReportUrl(jobId, "csv")} className="flex-1 rounded-xl border border-white/10 py-2 text-center font-body text-sm text-ink-100 hover:border-cyan-glow">
+            <a href={exportReportUrl(jobId, "csv")} className="flex-1 rounded-xl border border-black/10 py-2 text-center font-body text-sm text-ink hover:border-signal">
               CSV
             </a>
-            <a href={exportReportUrl(jobId, "json")} className="flex-1 rounded-xl border border-white/10 py-2 text-center font-body text-sm text-ink-100 hover:border-cyan-glow">
+            <a href={exportReportUrl(jobId, "json")} className="flex-1 rounded-xl border border-black/10 py-2 text-center font-body text-sm text-ink hover:border-signal">
               JSON
             </a>
           </div>
@@ -100,7 +100,7 @@ export default function Results() {
                 </thead>
                 <tbody>
                   {stats.tracks.map((t) => (
-                    <tr key={t.tracking_id} className="border-t border-white/5 text-ink-100">
+                    <tr key={t.tracking_id} className="border-t border-black/5 text-ink">
                       <td className="py-1.5">#{t.tracking_id}</td>
                       <td className="py-1.5 capitalize">{t.object_type}</td>
                       <td className="py-1.5">{t.avg_speed_kmh}</td>
@@ -128,16 +128,16 @@ function ProcessingState({ job }) {
   const pct = job?.progress_pct ?? 0;
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center px-4 py-24 text-center">
-      <div className="radar-ring glass flex h-28 w-28 items-center justify-center rounded-full">
-        <span className="font-mono text-xl text-cyan-glow">{pct}%</span>
+      <div className="radar-ring glass-solid flex h-28 w-28 items-center justify-center rounded-full shadow-card">
+        <span className="font-mono text-xl text-signal">{pct}%</span>
       </div>
-      <h2 className="mt-6 font-display text-2xl text-ink-100">Detecting, tracking, and clocking objects&hellip;</h2>
+      <h2 className="mt-6 font-display text-2xl text-ink">Detecting, tracking, and clocking objects&hellip;</h2>
       <p className="mt-2 font-body text-sm text-ink-400">
         {job?.status === "pending" ? "Queued for processing" : "Running YOLOv11 + ByteTrack over every frame"}
       </p>
-      <div className="mt-6 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+      <div className="mt-6 h-1.5 w-full overflow-hidden rounded-full bg-fog">
         <div
-          className="h-full rounded-full bg-cyan-glow transition-all duration-500"
+          className="h-full rounded-full bg-signal transition-all duration-500"
           style={{ width: `${pct}%` }}
         />
       </div>

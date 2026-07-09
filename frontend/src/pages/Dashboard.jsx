@@ -5,10 +5,10 @@ import { getHistory } from "../api/client.js";
 import StatCard from "../components/StatCard.jsx";
 
 const STATUS_COLOR = {
-  completed: "text-cyan-glow",
+  completed: "text-signal",
   processing: "text-amber-alert",
   pending: "text-ink-400",
-  failed: "text-red-400",
+  failed: "text-red-500",
 };
 
 export default function Dashboard() {
@@ -30,7 +30,7 @@ export default function Dashboard() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="font-display text-3xl font-semibold text-ink-100">
+      <h1 className="font-display text-3xl font-semibold text-ink">
         Traffic <span className="text-gradient">dashboard</span>
       </h1>
       <p className="mt-1 font-body text-ink-400">Overview across every video you've analyzed.</p>
@@ -42,12 +42,12 @@ export default function Dashboard() {
         <StatCard label="Fastest object" value={maxSpeed} unit="km/h" accent="amber" />
       </div>
 
-      <div className="mt-8 glass rounded-2xl p-2">
+      <div className="mt-8 glass-solid rounded-2xl p-2 shadow-card">
         {loading && <p className="p-6 font-body text-sm text-ink-400">Loading history&hellip;</p>}
         {!loading && jobs.length === 0 && (
           <div className="p-10 text-center">
             <p className="font-body text-ink-400">No videos analyzed yet.</p>
-            <Link to="/" className="mt-3 inline-block font-body text-sm text-cyan-glow underline">
+            <Link to="/" className="mt-3 inline-block font-body text-sm text-signal underline">
               Analyze your first video
             </Link>
           </div>
@@ -61,16 +61,16 @@ export default function Dashboard() {
           >
             <Link
               to={`/results/${job.id}`}
-              className="flex items-center justify-between gap-4 rounded-xl px-4 py-3 transition-colors hover:bg-white/[0.04]"
+              className="flex items-center justify-between gap-4 rounded-xl px-4 py-3 transition-colors hover:bg-mist"
             >
               <div className="min-w-0 flex-1">
-                <p className="truncate font-body text-sm text-ink-100">{job.original_filename}</p>
+                <p className="truncate font-body text-sm text-ink">{job.original_filename}</p>
                 <p className="font-mono text-xs text-ink-400">{new Date(job.created_at).toLocaleString()}</p>
               </div>
               <span className={`font-mono text-xs uppercase ${STATUS_COLOR[job.status] || "text-ink-400"}`}>
                 {job.status}
               </span>
-              <span className="w-20 text-right font-mono text-sm text-ink-100">
+              <span className="w-20 text-right font-mono text-sm text-ink">
                 {job.avg_speed_kmh ? `${job.avg_speed_kmh} km/h` : "–"}
               </span>
               <span className="w-16 text-right font-mono text-sm text-ink-400">{job.total_objects ?? "–"} obj</span>

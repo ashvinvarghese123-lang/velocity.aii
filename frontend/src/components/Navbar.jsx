@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 const links = [
   { to: "/", label: "Analyze" },
@@ -7,43 +7,41 @@ const links = [
 ];
 
 export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 px-4 pt-4">
-      <nav className="glass mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-5 py-3 shadow-card">
+    <header
+      className={`sticky top-0 z-50 transition-colors ${
+        scrolled ? "bg-white/80 backdrop-blur-xl border-b border-fog" : "bg-transparent"
+      }`}
+    >
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <div className="flex items-center gap-2">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-glow opacity-60" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-glow" />
-          </span>
-          <span className="font-display text-lg font-semibold tracking-tight text-ink-100">
-            VELOCITY<span className="text-gradient">.AI</span>
+          <span className="h-2 w-2 rounded-full bg-signal" />
+          <span className="font-display text-base font-semibold tracking-tight text-ink">
+            Velocity<span className="text-signal">.AI</span>
           </span>
         </div>
 
-        <div className="flex items-center gap-1 rounded-full bg-white/[0.03] p-1">
+        <div className="flex items-center gap-7">
           {links.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               end
               className={({ isActive }) =>
-                `relative rounded-full px-4 py-1.5 font-body text-sm font-medium transition-colors ${
-                  isActive ? "text-base-950" : "text-ink-400 hover:text-ink-100"
+                `font-body text-sm font-medium transition-colors ${
+                  isActive ? "text-ink" : "text-ink-400 hover:text-ink"
                 }`
               }
             >
-              {({ isActive }) => (
-                <>
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-cyan-glow"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative">{link.label}</span>
-                </>
-              )}
+              {link.label}
             </NavLink>
           ))}
         </div>
