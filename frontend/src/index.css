@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-base-950 text-ink-100 font-body antialiased;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(0, 217, 255, 0.07), transparent 45%),
+    radial-gradient(circle at 85% 100%, rgba(255, 159, 28, 0.05), transparent 40%);
+  background-attachment: fixed;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.glass {
+  @apply bg-white/[0.04] border border-white/[0.08] backdrop-blur-md;
+}
+
+.glass-strong {
+  @apply bg-white/[0.06] border border-white/[0.1] backdrop-blur-lg;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #00D9FF 0%, #7CF5FF 50%, #00D9FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Signature element: a radar-sweep conic-gradient ring, used behind key
+   stat cards and as the processing indicator. It's the one recurring
+   motif that ties every screen back to "measuring the speed of things". */
+.radar-ring {
+  position: relative;
+}
+.radar-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from 0deg, transparent 0%, #00D9FF 8%, transparent 20%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: sweep 3s linear infinite;
+  pointer-events: none;
+}
+
+/* visible keyboard focus */
+:focus-visible {
+  outline: 2px solid #00D9FF;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}

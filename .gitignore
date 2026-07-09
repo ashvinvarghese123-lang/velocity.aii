@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Backend runtime data
+backend/storage/uploads/*
+backend/storage/processed/*
+backend/storage/db/*
+!backend/storage/**/.gitkeep
+*.pt
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+
+# Env
+.env
+*.env
+
+# OS
+.DS_Store

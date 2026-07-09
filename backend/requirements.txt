@@ -1,0 +1,22 @@
+# Web framework
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+
+# Config & validation
+pydantic==2.9.2
+pydantic-settings==2.5.2
+
+# Database
+SQLAlchemy==2.0.35
+
+# Computer vision / AI
+ultralytics==8.3.0        # YOLOv11 + built-in ByteTrack
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+
+# Data / export
+pandas==2.2.3
+
+# Misc
+aiofiles==24.1.0
